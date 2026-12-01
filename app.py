@@ -2,7 +2,7 @@ import streamlit as st
 
 from core.ui import inject_css, render_footer, render_header
 
-st.set_page_config(page_title="DimViz", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Khám phá thuật toán giảm chiều", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 inject_css()
 
 # Mỗi thuật toán dùng chung một trang thực nghiệm, nội dung thay đổi theo lựa chọn của người dùng.
