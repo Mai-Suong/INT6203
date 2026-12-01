@@ -158,6 +158,8 @@ def render_param_inputs(algo, specs, prefix):
         elif spec["kind"] == "float":
             params[spec["key"]] = st.slider(spec["label"], float(spec["min"]), float(spec["max"]), float(spec["default"]),
                                             float(spec.get("step", 0.1)), help=spec["help"], key=key)
+        elif spec["kind"] == "bool":
+            params[spec["key"]] = st.checkbox(spec["label"], value=spec["default"], help=spec["help"], key=key)
         elif spec["kind"] == "select":
             params[spec["key"]] = st.selectbox(spec["label"], spec["options"], index=spec["options"].index(spec["default"]),
                                                help=spec["help"], key=key)
@@ -170,3 +172,8 @@ def render_param_inputs(algo, specs, prefix):
                     params["gamma"] = st.number_input(spec["label"], min_value=1e-6, max_value=1000.0, value=float(spec["default"]),
                                                       format="%.5f", step=0.01, help=spec["help"], key=key)
     return params
+
+
+def vn_num(x, nd=2):
+    """Định dạng số theo kiểu Việt Nam: dấu phẩy thập phân."""
+    return f"{x:,.{nd}f}".replace(",", "X").replace(".", ",").replace("X", ".")

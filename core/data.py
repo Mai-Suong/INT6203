@@ -8,7 +8,7 @@ from sklearn import datasets
 
 from core import store
 
-SAMPLE_DATASETS = ["Iris", "Wine", "Breast Cancer", "Digits", "Swiss Roll"]
+SAMPLE_DATASETS = ["Iris", "Wine", "Breast Cancer", "Digits", "Swiss Roll", "Circles", "Moons"]
 NO_LABEL = "Không sử dụng nhãn"
 LABEL_HINTS = ("label", "target", "class", "species", "nhan", "nhãn")
 FEATURE_EXCLUDE = ("label", "target", "class")  # tên cột không tự đưa vào danh sách đặc trưng
@@ -62,6 +62,12 @@ def _load_builtin(name: str):
         bunch = datasets.load_digits()
         df = pd.DataFrame(bunch.data, columns=[f"pixel_{i}" for i in range(bunch.data.shape[1])])
         labels = pd.Series(bunch.target.astype(str), name="label")
+    elif name == "Circles":
+        X, y = datasets.make_circles(n_samples=500, noise=0.05, factor=0.3, random_state=42)
+        df = pd.DataFrame(X, columns=["x", "y"]); labels = pd.Series(np.where(y == 0, "vòng ngoài", "vòng trong"), name="label")
+    elif name == "Moons":
+        X, y = datasets.make_moons(n_samples=500, noise=0.08, random_state=42)
+        df = pd.DataFrame(X, columns=["x", "y"]); labels = pd.Series(np.where(y == 0, "trăng 1", "trăng 2"), name="label")
     else:  # Swiss Roll: nhãn là vị trí dọc theo mặt cuộn (số thực liên tục)
         X, color = datasets.make_swiss_roll(n_samples=900, noise=0.08, random_state=42)
         df = pd.DataFrame(X, columns=["x", "y", "z"])
