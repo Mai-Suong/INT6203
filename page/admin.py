@@ -46,11 +46,11 @@ def _login():
                 time.sleep(1)  # làm chậm việc dò mật khẩu
                 st.error("Tên đăng nhập hoặc mật khẩu không chính xác.")
 
+
 def _add_form():
     st.markdown("#### Thêm dataset mới")
     uploaded = st.file_uploader("Tệp CSV", type=["csv"], key="admin_new_file")
     if uploaded is None:
-        st.caption("Chọn một tệp CSV để thêm vào danh sách dataset có sẵn của mọi người dùng.")
         return
     try:
         df = read_csv_bytes(uploaded.getvalue())
@@ -112,7 +112,6 @@ def render():
         _login()
         return
     st.title("Quản trị")
-    st.caption("Quản lý các dataset mẫu bổ sung. Dataset thêm ở đây sẽ xuất hiện trong danh sách “Dataset có sẵn” của mọi người dùng.")
     _add_form()
     st.markdown("---")
     _manage_list()

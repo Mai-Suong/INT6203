@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from core.algorithms import variance_curve
-from core.catalog import ALGORITHMS, param_specs
+from core.catalog import ALGORITHMS, NOTATION, param_specs
 from core.data import FEATURE_EXCLUDE, NO_LABEL, clean_feature_frame, is_continuous_label, prepare_data, scale_imbalance
 from core.datasource import dataset_picker
 from core.pipeline import run_experiment
@@ -28,10 +28,12 @@ def render():
     info = ALGORITHMS[algo]
 
     st.markdown(f"# {algo} Visualization")
+    st.caption(f"{info['full']} · {info['vi']} · {info['group']}" + (" · Có giám sát" if info["supervised"] else ""))
 
     with st.expander(f"📘 Lý thuyết nhanh: {algo}"):
         st.markdown(info["idea"])
-        st.code(info["formula"], language=None)
+        st.latex(info["formula"])
+        st.caption(NOTATION.strip())
         a, b = st.columns(2)
         a.markdown("**Ưu điểm**\n" + "\n".join(f"- {t}" for t in info["pros"]))
         b.markdown("**Hạn chế**\n" + "\n".join(f"- {t}" for t in info["cons"]))
@@ -119,7 +121,7 @@ def render():
                     res = run_experiment(algo, X_df, labels, n_components, standardized, params)
                     res["title"] = title
                     if algo in ("PCA", "SVD"):
-                        res["scree"] = variance_curve(algo, X_df.to_numpy(), standardized)
+                        res["scree"] = variance_curve(algo, X_df.to_numpy(), standardized, center=bool(params.get("center", True)))
                     results.append(res)
         except Exception as exc:
             st.error(f"Không thể chạy thuật toán: {exc}")

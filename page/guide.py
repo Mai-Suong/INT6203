@@ -3,7 +3,7 @@ import streamlit as st
 
 def render():
     st.title("Hướng dẫn sử dụng DimViz")
-    st.markdown("""
+    st.markdown(r"""
 ### Quy trình thực nghiệm
 1. Mở **Khám phá thuật toán** (hoặc **Trực quan hóa**) và chọn một thuật toán.
 2. Chọn dataset mẫu hoặc tải tệp CSV. Dữ liệu chọn ở trang **Dữ liệu** sẽ được dùng sẵn ở các trang khác.
@@ -14,7 +14,7 @@ def render():
 7. Nhấn nút **Run** để xem biểu đồ, thời gian chạy và các chỉ số chất lượng; có thể tải embedding về dạng CSV.
 
 ### Z-score Standardization
-Z-score đưa mỗi đặc trưng về trung bình 0 và độ lệch chuẩn 1. Khi các cột có đơn vị hoặc độ lớn rất khác nhau
+Z-score đưa mỗi đặc trưng về trung bình 0 và độ lệch chuẩn 1, theo công thức $z_{ij}=\dfrac{x_{ij}-\bar{x}_j}{s_j}$ với $s_j$ là độ lệch chuẩn mẫu hiệu chỉnh (chia $n-1$). Khi các cột có đơn vị hoặc độ lớn rất khác nhau
 (ví dụ cột *proline* ≈ 1000 so với cột khác ≈ 1 trong bộ Wine), dữ liệu gốc sẽ bị cột lớn chi phối. Hãy dùng chế độ
 **So sánh cả hai** để thấy sự khác biệt. LDA gần như không bị ảnh hưởng vì nó bất biến với việc co giãn từng đặc trưng.
 
