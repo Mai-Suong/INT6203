@@ -7,7 +7,18 @@ from sklearn.decomposition import PCA, KernelPCA, TruncatedSVD
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.manifold import MDS, TSNE, Isomap, LocallyLinearEmbedding, trustworthiness
 from sklearn.metrics import silhouette_score
-from sklearn.preprocessing import StandardScaler
+
+def zscore(X):
+    """Chuẩn hóa Z-score theo công thức của trường: z_ij = (x_ij - x̄_j) / s_j.
+
+    s_j là độ lệch chuẩn mẫu hiệu chỉnh (chia cho n - 1), nên khác StandardScaler của scikit-learn (chia cho n).
+    Cột hằng (s_j = 0) chỉ được trừ trung bình, không chia, để tránh chia cho 0.
+    """
+    X = np.asarray(X, dtype=float)
+    s = X.std(axis=0, ddof=1) if len(X) > 1 else np.ones(X.shape[1])
+    s = np.where(s > 0, s, 1.0)
+    return (X - X.mean(axis=0)) / s
+
 
 MAX_TRUST_ROWS = 3000  # trustworthiness cần ma trận khoảng cách n×n → bỏ qua khi n quá lớn
 SCREE_COMPONENTS = 15
@@ -38,8 +49,14 @@ def _fit_transform(name, X, n_components, y=None, params=None):
         return Z, k, model.explained_variance_ratio_ * 100, notes
 
     if name == "SVD":
+        # Theo tài liệu: bước 1 là định tâm dữ liệu (khi đó SVD cho cùng kết quả với PCA).
+        # Bỏ định tâm = TruncatedSVD thuần, dùng cho ma trận thưa (vd. TF-IDF).
+        centered = bool(p.get("center", True))
+        X_svd = X - X.mean(axis=0) if centered else X
         model = TruncatedSVD(n_components=k, random_state=42)
-        Z = model.fit_transform(X)
+        Z = model.fit_transform(X_svd)
+        if not centered:
+            notes.append("SVD không định tâm: thành phần đầu thường chỉ mô tả độ lớn trung bình của dữ liệu, nên khác PCA.")
         return Z, k, model.explained_variance_ratio_ * 100, notes
 
     if name == "MDS":
@@ -103,7 +120,7 @@ def run_algorithm(name, X, n_components, y=None, standardize=False, params=None)
     """Chạy một thuật toán. Trả về dict: Z, k, variance (%, từng thành phần) hoặc None, elapsed (ms), trust, notes."""
     X_input = np.asarray(X, dtype=float)
     if standardize:
-        X_input = StandardScaler().fit_transform(X_input)
+        X_input = zscore(X_input)
     start = time.perf_counter()
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -118,11 +135,13 @@ def run_algorithm(name, X, n_components, y=None, standardize=False, params=None)
             "trust": _safe_trustworthiness(X_input, Z), "notes": notes}
 
 
-def variance_curve(name, X, standardize=False):
+def variance_curve(name, X, standardize=False, center=True):
     """Phương sai (%) của từng thành phần, tối đa SCREE_COMPONENTS thành phần đầu, để vẽ scree plot (chỉ PCA/SVD)."""
     X_input = np.asarray(X, dtype=float)
     if standardize:
-        X_input = StandardScaler().fit_transform(X_input)
+        X_input = zscore(X_input)
+    if name == "SVD" and center:
+        X_input = X_input - X_input.mean(axis=0)
     m = min(SCREE_COMPONENTS, X_input.shape[0], X_input.shape[1])
     model = PCA(n_components=m, random_state=42) if name == "PCA" else TruncatedSVD(n_components=m, random_state=42)
     model.fit(X_input)

@@ -54,7 +54,7 @@ def plot_embedding(Z, labels, dimensions, title, label_name="Nhãn"):
         fig = px.scatter_3d(df, x="Dim 1", y="Dim 2", z="Dim 3", **common)
         fig.update_traces(marker=dict(size=3.5, opacity=.85))
 
-    fig.update_layout(template="plotly_white", margin=dict(l=10, r=10, t=55, b=10), height=470,
+    fig.update_layout(separators=",.", template="plotly_white", margin=dict(l=10, r=10, t=55, b=10), height=470,
                       legend_title_text=label_name, title=dict(font=dict(size=16)))
     return fig
 
@@ -67,7 +67,7 @@ def plot_scree(variance, title="Scree plot"):
                 hovertemplate="%{x}: %{y:.2f}%<extra></extra>")
     fig.add_scatter(x=comps, y=np.cumsum(variance), name="Cộng dồn", mode="lines+markers",
                     line=dict(color=NAVY, width=2), hovertemplate="%{x}: %{y:.2f}%<extra></extra>")
-    fig.update_layout(template="plotly_white", title=dict(text=title, font=dict(size=16)), height=340,
+    fig.update_layout(separators=",.", template="plotly_white", title=dict(text=title, font=dict(size=16)), height=340,
                       margin=dict(l=10, r=10, t=55, b=10), yaxis=dict(title="Phương sai (%)", range=[0, 105]),
                       legend=dict(orientation="h", y=-0.2))
     return fig
