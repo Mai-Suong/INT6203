@@ -1,6 +1,6 @@
 import streamlit as st
 
-from core.ui import inject_css, render_footer, render_header
+from core.ui import inject_css, render_admin_header, render_footer, render_header
 
 st.set_page_config(page_title="Khám phá thuật toán giảm chiều", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 inject_css()
@@ -16,14 +16,21 @@ p_admin = st.Page("page/admin.py", title="Đăng nhập", url_path="admin")
 
 pg = st.navigation([p_home, p_data, p_explore, p_algorithm, p_comparison, p_guide, p_admin], position="hidden")
 
-render_header(
-    home_page=p_home,
-    nav_pages={"Trang chủ": p_home, "Dữ liệu": p_data, "Khám phá thuật toán": p_explore,
-               "Trực quan hóa": p_algorithm, "So sánh": p_comparison, "Hướng dẫn": p_guide},
-    login_page=p_admin,
-    logged_in=st.session_state.get("admin_authenticated", False),
-    current_page=pg,
-)
-with st.container(key="page_content"):
-    pg.run()
-render_footer()
+logged_in = st.session_state.get("admin_authenticated", False)
+if logged_in and pg.url_path == p_admin.url_path:
+    # Khu quản trị: thanh đầu trang riêng (logo D + Quản trị | Xem trang web · tên · Đăng xuất), không có menu và footer của khách.
+    render_admin_header(home_page=p_home)
+    with st.container(key="admin_content"):
+        pg.run()
+else:
+    render_header(
+        home_page=p_home,
+        nav_pages={"Trang chủ": p_home, "Dữ liệu": p_data, "Khám phá thuật toán": p_explore,
+                   "Trực quan hóa": p_algorithm, "So sánh": p_comparison, "Hướng dẫn": p_guide},
+        login_page=p_admin,
+        logged_in=logged_in,
+        current_page=pg,
+    )
+    with st.container(key="page_content"):
+        pg.run()
+    render_footer()

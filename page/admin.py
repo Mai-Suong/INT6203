@@ -2,15 +2,10 @@ import hmac
 import os
 import time
 
-import numpy as np
 import streamlit as st
 
-from core import store
-from core.data import NO_LABEL, SAMPLE_DATASETS, guess_label_col, read_csv_bytes
-
-USER_ICON = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor'>"
-             "<path d='M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0'/>"
-             "<path fill-rule='evenodd' d='M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1'/></svg>")
+from core import admin_views
+from core.ui import USER_ICON
 
 
 def _credentials():
@@ -41,84 +36,41 @@ def _login():
                 st.error("Chưa cấu hình tài khoản. Hãy tạo .streamlit/secrets.toml (xem secrets.toml.example).")
             elif _same(entered_user.strip(), user) and _same(entered_pass, password):
                 st.session_state.admin_authenticated = True
+                st.session_state.admin_user = user
+                st.session_state.admin_section = "dashboard"
                 st.rerun()
             else:
                 time.sleep(1)  # làm chậm việc dò mật khẩu
                 st.error("Tên đăng nhập hoặc mật khẩu không chính xác.")
 
 
-def _add_form():
-    st.markdown("#### Thêm dataset mới")
-    uploaded = st.file_uploader("Tệp CSV", type=["csv"], key="admin_new_file")
-    if uploaded is None:
-        return
-    try:
-        df = read_csv_bytes(uploaded.getvalue())
-    except Exception as exc:
-        st.error(f"Không đọc được CSV: {exc}")
-        return
-    st.dataframe(df.head(5), width="stretch")
-    options = [NO_LABEL] + list(df.columns)
-    guess = guess_label_col(df)
-    with st.form("admin_add_dataset", clear_on_submit=True):
-        name = st.text_input("Tên dataset", value=uploaded.name.rsplit(".", 1)[0])
-        label = st.selectbox("Cột nhãn mặc định", options, index=options.index(guess) if guess in options else 0)
-        desc = st.text_area("Mô tả (tùy chọn)", max_chars=300)
-        ok = st.form_submit_button("Thêm dataset", type="primary")
-    if ok:
-        err = store.validate_name(name, SAMPLE_DATASETS)
-        if err:
-            st.error(err)
-        elif len(df) < 3 or not len(df.select_dtypes(include=np.number).columns):
-            st.error("Dataset cần có ít nhất 3 dòng và 1 cột dạng số.")
-        else:
-            store.add_dataset(name, df, None if label == NO_LABEL else label, desc)
-            st.session_state.pop("admin_new_file", None)
-            st.success(f"Đã thêm dataset “{name.strip()}”.")
-            st.rerun()
+def _set_section(section):
+    st.session_state.admin_section = section
 
 
-def _manage_list():
-    st.markdown("#### Dataset đã thêm")
-    custom = store.list_custom()
-    if not custom:
-        st.info("Chưa có dataset nào do Admin thêm.")
-        return
-    for i, (name, meta) in enumerate(sorted(custom.items())):
-        df = store.load_custom(name)
-        with st.expander(f"{name} · {len(df):,} dòng × {len(df.columns)} cột"):
-            with st.form(f"admin_edit_{i}"):
-                new_name = st.text_input("Tên dataset", value=name)
-                options = [NO_LABEL] + list(df.columns)
-                cur = meta.get("label") if meta.get("label") in df.columns else NO_LABEL
-                label = st.selectbox("Cột nhãn mặc định", options, index=options.index(cur))
-                desc = st.text_area("Mô tả", value=meta.get("desc", ""), max_chars=300)
-                save = st.form_submit_button("Lưu thay đổi")
-            if save:
-                err = store.validate_name(new_name, SAMPLE_DATASETS, current=name)
-                if err:
-                    st.error(err)
-                else:
-                    store.update_dataset(name, new_name, None if label == NO_LABEL else label, desc)
-                    st.rerun()
-            confirm = st.checkbox("Tôi chắc chắn muốn xóa dataset này", key=f"admin_confirm_{i}")
-            if st.button("🗑️ Xóa dataset", key=f"admin_delete_{i}", disabled=not confirm):
-                store.delete_dataset(name)
-                st.rerun()
+def _dashboard_shell():
+    """Khung quản trị: thanh bên trái (menu) + vùng nội dung của mục đang chọn."""
+    sections = {sid: (label, icon, fn) for _, items in admin_views.SECTIONS for sid, label, icon, fn in items}
+    current = st.session_state.get("admin_section", "dashboard")
+    if current not in sections:
+        current = "dashboard"
+    with st.container(key="admin_shell"):
+        side, main = st.columns([1, 4.6])
+        with side.container(key="admin_sidebar"):
+            for group, items in admin_views.SECTIONS:
+                st.markdown(f"<div class='adm-group'>{group}</div>", unsafe_allow_html=True)
+                for sid, label, icon, _ in items:
+                    st.button(label, icon=f":material/{icon}:", width="stretch", on_click=_set_section, args=(sid,),
+                              key=f"adm_nav_{'active' if sid == current else 'item'}_{sid}")
+        with main.container(key="admin_main"):
+            sections[current][2]()
 
 
 def render():
     if not st.session_state.get("admin_authenticated"):
         _login()
         return
-    st.title("Quản trị")
-    _add_form()
-    st.markdown("---")
-    _manage_list()
-    st.markdown("---")
-    if st.button("Đăng xuất"):
-        st.session_state.admin_authenticated = False
-        st.rerun()
+    _dashboard_shell()
 
 
 render()
