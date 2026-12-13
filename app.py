@@ -18,10 +18,11 @@ pg = st.navigation([p_home, p_data, p_explore, p_algorithm, p_comparison, p_guid
 
 logged_in = st.session_state.get("admin_authenticated", False)
 if logged_in and pg.url_path == p_admin.url_path:
-    # Khu quản trị: thanh đầu trang riêng (logo D + Quản trị | Xem trang web · tên · Đăng xuất), không có menu và footer của khách.
+    # Khu quản trị: thanh đầu trang riêng (logo D + Quản trị | Xem trang web · tên · Đăng xuất), không có menu của khách (vẫn có footer).
     render_admin_header(home_page=p_home)
     with st.container(key="admin_content"):
         pg.run()
+    render_footer()
 else:
     render_header(
         home_page=p_home,
