@@ -57,8 +57,7 @@ def _dashboard_shell():
     with st.container(key="admin_shell"):
         side, main = st.columns([1, 4.6])
         with side.container(key="admin_sidebar"):
-            for group, items in admin_views.SECTIONS:
-                st.markdown(f"<div class='adm-group'>{group}</div>", unsafe_allow_html=True)
+            for _, items in admin_views.SECTIONS:
                 for sid, label, icon, _ in items:
                     st.button(label, icon=f":material/{icon}:", width="stretch", on_click=_set_section, args=(sid,),
                               key=f"adm_nav_{'active' if sid == current else 'item'}_{sid}")
