@@ -1,8 +1,9 @@
 import streamlit as st
 
-from core.catalog import ALGORITHMS
+from core import content
 from core.data import load_dataset
 from core.pipeline import run_experiment
+from core.ui import algo_card_html
 from core.plotting import plot_embedding
 
 
@@ -13,11 +14,13 @@ def _flow_card(icon, title, sub, bg):
 
 
 def render():
+    algos = content.visible_algorithms()
+    n_algo = len(algos)
     left, right = st.columns([1.2, 1], vertical_alignment="center", gap="large")
     with left:
-        st.markdown("""<section class='hero'><div style='color:#2563eb;font-weight:700;font-size:13px;letter-spacing:1px'>DIMENSIONALITY REDUCTION LAB</div>
+        st.markdown(f"""<section class='hero'><div style='color:#2563eb;font-weight:700;font-size:13px;letter-spacing:1px'>DIMENSIONALITY REDUCTION LAB</div>
         <h1>Khám phá dữ liệu đa chiều bằng trực quan hóa</h1>
-        <p style='font-size:16px;color:#52627a;max-width:700px'>DimViz hỗ trợ thực nghiệm và so sánh 9 thuật toán giảm chiều dữ liệu thông qua biểu đồ tương tác 1D, 2D và 3D.</p></section>""",
+        <p style='font-size:16px;color:#52627a;max-width:700px'>DimViz hỗ trợ thực nghiệm và so sánh {n_algo} thuật toán giảm chiều dữ liệu thông qua biểu đồ tương tác 1D, 2D và 3D.</p></section>""",
                     unsafe_allow_html=True)
         a, b = st.columns(2)
         with a:
@@ -47,7 +50,7 @@ def render():
     st.markdown("### Các chức năng chính")
     cols = st.columns(4)
     items = [("🗃️", "Quản lý dữ liệu", "Chọn dataset mẫu hoặc tải tệp CSV.", "page/data_page.py"),
-             ("🧩", "Khám phá thuật toán", "Tìm hiểu nhanh 9 phương pháp giảm chiều.", "page/explore.py"),
+             ("🧩", "Khám phá thuật toán", f"Tìm hiểu nhanh {n_algo} phương pháp giảm chiều.", "page/explore.py"),
              ("📊", "Trực quan hóa", "Chạy thuật toán, chỉnh tham số, xem biểu đồ 1D/2D/3D.", "page/algorithm.py"),
              ("⚖️", "So sánh", "Đối chiếu nhiều thuật toán, có chỉ số chất lượng.", "page/comparison.py")]
     for i, (col, (ico, title, desc, target)) in enumerate(zip(cols, items)):
@@ -57,13 +60,12 @@ def render():
                 st.page_link(target, label=title, icon=ico)
                 st.markdown(desc)
 
-    st.markdown("### 9 thuật toán được hỗ trợ")
+    st.markdown(f"### {n_algo} thuật toán được hỗ trợ")
     cols = st.columns(3)
-    for i, (key, info) in enumerate(ALGORITHMS.items()):
+    for i, (key, info) in enumerate(algos.items()):
         with cols[i % 3]:
-            st.markdown(f"<div class='algo-card'><div class='algo-code'>{key}</div><div class='algo-full'>{info['full']}</div>"
-                        f"<div class='algo-desc'>{info['desc']}</div></div>", unsafe_allow_html=True)
-            if st.button(f"Trực quan hóa {key} →", key=f"home_{key}", width="stretch"):
+            st.markdown(algo_card_html(key, info), unsafe_allow_html=True)
+            if st.button(f"Trực quan hóa {info['label']} →", key=f"home_{key}", width="stretch"):
                 st.session_state.selected_algorithm = key
                 st.switch_page("page/algorithm.py")
 

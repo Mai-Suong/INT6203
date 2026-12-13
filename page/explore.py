@@ -23,8 +23,6 @@ def render():
     for i, (key, info) in enumerate(filtered):
         with cols[i % 3]:
             st.markdown(algo_card_html(key, info), unsafe_allow_html=True)
-            with st.expander("Xem giới thiệu"):
-                st.markdown(info["intro"])
             if st.button(f"Mở trực quan hóa {info['label']} →", key=f"open_{key}", type="primary", width="stretch"):
                 st.session_state.selected_algorithm = key
                 st.switch_page("page/algorithm.py")
