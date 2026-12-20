@@ -192,9 +192,7 @@ INT6203/
 - Roweis và Saul, *Nonlinear dimensionality reduction by locally linear embedding*, Science, 2000.
 - Pedregosa et al., *Scikit-learn: Machine learning in Python*, JMLR, 2011.
 
-Danh sách đầy đủ có trong báo cáo ở thư mục `baocao/`.
-
-## 👩‍🎓 Thông tin
+## 📍 Thông tin
 
 - **Sinh viên thực hiện:** Sầm Thị Mai Sương, MSSV 66133236
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Hải Triều
