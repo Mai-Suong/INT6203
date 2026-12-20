@@ -39,7 +39,7 @@ def _go(section):
 
 # ------------------------------------------------------------------ Dashboard
 def dashboard():
-    _header("Dashboard", "Tổng quan về các thuật toán, dataset và nội dung đã chỉnh sửa.")
+    _header("Dashboard", "Tổng quan nội dung và dữ liệu của DimViz.")
     allalgo = content.all_algorithms()
     shown = sum(1 for v in allalgo.values() if not v["hidden"])
     cols = st.columns(4)
@@ -69,7 +69,7 @@ def _toggle_hidden(key):
 
 
 def explore_editor():
-    _header("Khám phá thuật toán", "Chỉnh sửa thông tin hiển thị trên thẻ thuật toán ở trang Khám phá thuật toán. Bật/tắt để ẩn/hiện thuật toán trên trang web.")
+    _header("Khám phá thuật toán", "Sửa thông tin thẻ thuật toán và ẩn/hiện thuật toán trên trang web.")
     allalgo = content.all_algorithms()
 
     st.markdown("#### Danh sách thuật toán")

@@ -146,7 +146,7 @@ div[data-baseweb="input"]:focus-within, div[data-baseweb="base-input"]:focus-wit
 .st-key-admin_content{flex:1 0 auto; padding:0;}
 div:has(> .st-key-admin_content){flex:1 0 auto;}
 .st-key-admin_shell{padding:1.8rem 10% 3rem;}
-.st-key-admin_shell [data-testid="stHorizontalBlock"]{gap:1.6rem !important; align-items:flex-start;}
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-admin_sidebar){gap:1.6rem !important; align-items:flex-start;}
 .st-key-admin_sidebar{background:#fff; border:1px solid var(--line); border-radius:12px; padding:.8rem;}
 .st-key-admin_sidebar, .st-key-admin_sidebar [data-testid="stVerticalBlock"]{gap:.3rem !important;}
 .st-key-admin_sidebar [data-testid="stBaseButton-secondary"] > div, .st-key-admin_sidebar [data-testid="stBaseButton-secondary"] [data-testid="stMarkdownContainer"]{justify-content:flex-start !important; text-align:left !important; width:100%;}
