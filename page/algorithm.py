@@ -5,12 +5,13 @@ import pandas as pd
 import streamlit as st
 
 from core.algorithms import variance_curve
-from core.catalog import ALGORITHMS, NOTATION, param_specs
+from core import content
+from core.catalog import NOTATION, param_specs
 from core.data import FEATURE_EXCLUDE, NO_LABEL, clean_feature_frame, is_continuous_label, prepare_data, scale_imbalance
 from core.datasource import dataset_picker
 from core.pipeline import run_experiment
 from core.plotting import plot_embedding, plot_scree
-from core.ui import render_param_inputs
+from core.ui import render_param_inputs, render_theory_box
 
 SCALE_SENSITIVE_NOTE = {
     "Kernel PCA": "Với Kernel PCA (rbf), dữ liệu chưa chuẩn hóa thường làm kernel gần như ma trận đơn vị, kết quả mất cấu trúc.",
@@ -18,26 +19,24 @@ SCALE_SENSITIVE_NOTE = {
 
 
 def render():
-    names = list(ALGORITHMS)
+    algos = content.visible_algorithms()
+    names = list(algos)
+    if not names:
+        st.info("Hiện chưa có thuật toán nào được hiển thị.")
+        return
     current = st.session_state.get("selected_algorithm", "PCA")
-    if current not in ALGORITHMS:
-        current = "PCA"
+    if current not in algos:  # thuật toán đã bị Admin ẩn → quay về thuật toán đầu tiên đang hiển thị
+        current = names[0]
     algo = st.selectbox("Thuật toán", names, index=names.index(current),
-                        format_func=lambda a: f"{a} · {ALGORITHMS[a]['vi']}")
+                        format_func=lambda a: f"{algos[a]['label']} · {algos[a]['vi']}")
     st.session_state.selected_algorithm = algo
-    info = ALGORITHMS[algo]
+    info = algos[algo]
 
-    st.markdown(f"# {algo} Visualization")
+    st.markdown(f"# {info['label']} Visualization")
     st.caption(f"{info['full']} · {info['vi']} · {info['group']}" + (" · Có giám sát" if info["supervised"] else ""))
 
-    with st.expander(f"📘 Lý thuyết nhanh: {algo}"):
-        st.markdown(info["idea"])
-        st.latex(info["formula"])
-        st.caption(NOTATION.strip())
-        a, b = st.columns(2)
-        a.markdown("**Ưu điểm**\n" + "\n".join(f"- {t}" for t in info["pros"]))
-        b.markdown("**Hạn chế**\n" + "\n".join(f"- {t}" for t in info["cons"]))
-        st.info(f"💡 {info['tip']}")
+    with st.expander(f"📘 Lý thuyết nhanh: {info['label']}"):
+        render_theory_box(info, NOTATION)
 
     # ---------------- 01 · Dữ liệu ----------------
     st.markdown("### 01 · Chọn dữ liệu")

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from core.catalog import ALGORITHMS
+from core import content
 from core.data import FEATURE_EXCLUDE, NO_LABEL, is_continuous_label, prepare_data
 from core.datasource import dataset_picker
 from core.pipeline import run_experiment
@@ -27,7 +27,14 @@ def render():
     feature_options = [c for c in numeric_cols if c != label_col and str(c).lower() not in FEATURE_EXCLUDE] or \
                       [c for c in numeric_cols if c != label_col] or numeric_cols
     features = st.multiselect("Feature columns", feature_options, default=feature_options, key=f"cmp_features_{name}_{label_col}")
-    algorithms = st.multiselect("Chọn thuật toán cần so sánh", list(ALGORITHMS), default=["PCA", "t-SNE"], key="cmp_algorithms")
+    visible = content.visible_algorithms()
+    if not visible:
+        st.info("Hiện chưa có thuật toán nào được hiển thị.")
+        return
+    # nếu Admin vừa ẩn một thuật toán đang được chọn thì bỏ nó khỏi lựa chọn đã lưu
+    st.session_state["cmp_algorithms"] = [a for a in st.session_state.get("cmp_algorithms", ["PCA", "t-SNE"]) if a in visible]
+    algorithms = st.multiselect("Chọn thuật toán cần so sánh", list(visible), key="cmp_algorithms",
+                                format_func=lambda a: visible[a]["label"])
     c1, c2 = st.columns(2)
     dim = c1.radio("Số chiều đầu ra", ["1D", "2D", "3D"], index=1, horizontal=True, key="cmp_dim")
     scale = c2.radio("Chuẩn hóa", ["Z-score", "Không chuẩn hóa"], horizontal=True, key="cmp_scale")

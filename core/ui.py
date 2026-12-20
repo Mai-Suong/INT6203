@@ -1,4 +1,6 @@
 """Giao diện dùng chung: CSS (nhúng bằng Python), thanh đầu trang, footer và ô nhập tham số thuật toán."""
+import html
+
 import streamlit as st
 
 CSS = """
@@ -118,7 +120,68 @@ div[data-testid="stMetric"]{background:#fff; border:1px solid var(--line); paddi
 /* viền xanh khi focus */
 div[data-baseweb="input"]:focus-within, div[data-baseweb="base-input"]:focus-within{
   border-color:#86b7fe !important; box-shadow:0 0 0 .22rem rgba(13,110,253,.22) !important;}
+
+/* ---------- Header khi Admin đã đăng nhập (trang khách) ---------- */
+.st-key-topbar_admin{gap:.9rem !important;}
+.topbar-user{display:inline-flex; align-items:center; gap:.4rem; color:#fff; font-weight:600; font-size:.92rem;}
+.topbar-user svg{width:1.05rem; height:1.05rem;}
+.st-key-header_logout button, .st-key-admin_logout button{
+  background:#fff !important; color:var(--navy) !important; border:1px solid #fff !important; border-radius:6px !important;
+  padding:.35rem .95rem !important; font-weight:700 !important; min-height:0 !important;}
+.st-key-header_logout button p, .st-key-admin_logout button p{color:var(--navy) !important; font-size:.92rem;}
+.st-key-header_logout button:hover, .st-key-admin_logout button:hover{background:var(--peach) !important; border-color:var(--peach) !important; transform:none;}
+
+/* ---------- Trang Quản trị ---------- */
+.st-key-admin_topbar{background:var(--navy); padding:.65rem 10%; overflow:visible;}
+.st-key-admin_topbar [data-testid="stElementContainer"], .st-key-admin_topbar [data-testid="stMarkdownContainer"]{overflow:visible !important;}
+.st-key-admin_topbar [data-testid="stVerticalBlock"]{gap:0;}
+.admin-brand{display:inline-flex; align-items:center; gap:.6rem; padding:.2rem 0 .3rem;}
+.admin-logo{display:inline-flex; align-items:center; justify-content:center; width:2.15rem; height:2.15rem; border-radius:50%;
+  background:var(--teal); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1.35rem;}
+.admin-title{color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1.7rem; letter-spacing:.6px; text-transform:uppercase; line-height:1.5; padding:.1rem 0 .2rem;}
+.st-key-admin_actions{gap:1rem !important;}
+.st-key-admin_view_site a{display:inline-flex; align-items:center; gap:.35rem; padding:0 !important; background:transparent !important; text-decoration:none !important;}
+.st-key-admin_view_site a p, .st-key-admin_view_site [data-testid="stIconMaterial"]{color:#dbe5f5 !important; font-size:.92rem; margin:0;}
+.st-key-admin_view_site a:hover p, .st-key-admin_view_site a:hover [data-testid="stIconMaterial"]{color:#fff !important; text-decoration:underline;}
+.st-key-admin_content{flex:1 0 auto; padding:0;}
+div:has(> .st-key-admin_content){flex:1 0 auto;}
+.st-key-admin_shell{padding:1.8rem 10% 3rem;}
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-admin_sidebar){gap:1.6rem !important; align-items:flex-start;}
+.st-key-admin_sidebar{background:#fff; border:1px solid var(--line); border-radius:12px; padding:.8rem;}
+.st-key-admin_sidebar, .st-key-admin_sidebar [data-testid="stVerticalBlock"]{gap:.3rem !important;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"] > div, .st-key-admin_sidebar [data-testid="stBaseButton-secondary"] [data-testid="stMarkdownContainer"]{justify-content:flex-start !important; text-align:left !important; width:100%;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"] p{text-align:left;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"]{width:100% !important; justify-content:flex-start !important;}
+.st-key-admin_sidebar [data-testid="stElementContainer"], .st-key-admin_sidebar [data-testid="stButton"]{width:100% !important;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"] > div, .st-key-admin_sidebar [data-testid="stBaseButton-secondary"] > div > span{display:flex !important; justify-content:flex-start !important; width:100% !important;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"]{
+  width:100%; justify-content:flex-start !important; background:transparent !important; border:0 !important; box-shadow:none !important;
+  border-radius:6px !important; padding:.45rem .65rem !important; transform:none !important; font-weight:600 !important;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"] p{color:#334155 !important; font-size:.9rem;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"]:hover{background:var(--peach) !important;}
+.st-key-admin_sidebar [data-testid="stBaseButton-secondary"]:hover p{color:var(--navy) !important;}
+[class*="st-key-adm_nav_active"] [data-testid="stBaseButton-secondary"]{background:var(--navy) !important;}
+[class*="st-key-adm_nav_active"] [data-testid="stBaseButton-secondary"] p, [class*="st-key-adm_nav_active"] [data-testid="stIconMaterial"]{color:#fff !important;}
+.st-key-admin_main{padding:0;}
+.st-key-admin_main h1{font-size:1.9rem; margin-bottom:.2rem;}
+.adm-card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:1rem 1.2rem;}
+.adm-badge{display:inline-block; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:700;}
+.adm-on{background:#dcfce7; color:#166534;}
+.adm-off{background:#fee2e2; color:#991b1b;}
+.adm-edited{background:#fef3c7; color:#b45309;}
+@media (max-width:900px){ .st-key-admin_shell{padding:1rem 1rem 2rem;} .st-key-admin_topbar{padding:.55rem 1rem;} }
 """
+
+
+USER_ICON = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor'>"
+             "<path d='M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0'/>"
+             "<path fill-rule='evenodd' d='M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1'/></svg>")
+
+
+def logout():
+    """Gọi bằng on_click của nút Đăng xuất (chạy trước khi ứng dụng vẽ lại)."""
+    st.session_state.admin_authenticated = False
+    st.session_state.pop("admin_user", None)
 
 
 def inject_css():
@@ -126,19 +189,43 @@ def inject_css():
 
 
 def render_header(home_page, nav_pages, login_page, logged_in=False, current_page=None):
-    """Hàng 1 (nền xanh đậm): logo DimViz + nút Đăng nhập. Hàng 2 (nền trắng): menu chính."""
+    """Hàng 1 (nền xanh đậm): logo DimViz + nút Đăng nhập (hoặc, khi Admin đã đăng nhập: Quản trị · tên · Đăng xuất).
+    Hàng 2 (nền trắng): menu chính."""
     with st.container(key="topbar"):
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center", key="topbar_row"):
             with st.container(key="brand_link", width="content"):
                 st.page_link(home_page, label="DimViz")
-            with st.container(key="login_link", width="content"):
-                st.page_link(login_page, label="Quản trị" if logged_in else "Đăng nhập", icon=":material/person:")
+            if logged_in:
+                with st.container(horizontal=True, vertical_alignment="center", key="topbar_admin", width="content"):
+                    with st.container(key="login_link", width="content"):
+                        st.page_link(login_page, label="Quản trị", icon=":material/dashboard:")
+                    st.markdown(f"<span class='topbar-user'>{USER_ICON}{html.escape(st.session_state.get('admin_user') or 'admin')}</span>",
+                                unsafe_allow_html=True)
+                    st.button("Đăng xuất", key="header_logout", on_click=logout)
+            else:
+                with st.container(key="login_link", width="content"):
+                    st.page_link(login_page, label="Đăng nhập", icon=":material/person:")
     with st.container(key="navbar"):
         with st.container(horizontal=True, key="navbar_row"):
             for i, (label, page) in enumerate(nav_pages.items()):
                 active = current_page is not None and page.url_path == current_page.url_path
                 with st.container(key=f"nav_{'active' if active else 'item'}_{i}", width="content"):
                     st.page_link(page, label=label)
+
+
+def render_admin_header(home_page):
+    """Thanh đầu trang của khu quản trị: [logo D + Quản trị] ........ [Xem trang web · tên · Đăng xuất]."""
+    with st.container(key="admin_topbar"):
+        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center", key="admin_topbar_row"):
+            st.markdown("<div class='admin-brand'><span class='admin-logo'>D</span><span class='admin-title'>Quản trị</span></div>",
+                        unsafe_allow_html=True)
+            with st.container(horizontal=True, vertical_alignment="center", key="admin_actions", width="content"):
+                with st.container(key="admin_view_site", width="content"):
+                    st.page_link(home_page, label="Xem trang web", icon=":material/open_in_new:")
+                st.markdown(f"<span class='topbar-user'>{USER_ICON}{html.escape(st.session_state.get('admin_user') or 'admin')}</span>",
+                            unsafe_allow_html=True)
+                with st.container(key="admin_logout", width="content"):
+                    st.button("Đăng xuất", key="admin_logout_btn", on_click=logout)
 
 
 def render_footer():
@@ -177,3 +264,27 @@ def render_param_inputs(algo, specs, prefix):
 def vn_num(x, nd=2):
     """Định dạng số theo kiểu Việt Nam: dấu phẩy thập phân."""
     return f"{x:,.{nd}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+TAG_COLORS = {"Linear": ("#eaf2ff", "#1d4ed8"), "Nonlinear": ("#f1eafe", "#7c3aed")}
+
+
+def algo_card_html(key, info, desc=True):
+    """HTML thẻ thuật toán (đã escape nội dung do Admin nhập)."""
+    bg, fg = TAG_COLORS.get(info["group"], TAG_COLORS["Linear"])
+    sup = "<span class='tag' style='background:#fef3c7;color:#b45309;margin-left:6px'>Có giám sát</span>" if info["supervised"] else ""
+    body = f"<div class='algo-desc'>{html.escape(info['desc'])}</div>" if desc else ""
+    return (f"<div class='algo-card'><div class='algo-code'>{html.escape(info.get('label') or key)}</div>"
+            f"<div class='algo-full'>{html.escape(info['full'])}</div>{body}"
+            f"<div style='margin-top:auto'><span class='tag' style='background:{bg};color:{fg}'>{html.escape(info['group'])}</span>{sup}</div></div>")
+
+
+def render_theory_box(info, notation):
+    """Nội dung khung "Lý thuyết nhanh" (dùng ở trang Trực quan hóa và phần xem trước của Admin)."""
+    st.markdown(info["idea"])
+    st.latex(info["formula"])
+    st.caption(notation.strip())
+    a, b = st.columns(2)
+    a.markdown("**Ưu điểm**\n" + "\n".join(f"- {t}" for t in info["pros"]))
+    b.markdown("**Hạn chế**\n" + "\n".join(f"- {t}" for t in info["cons"]))
+    st.info(f"💡 {info['tip']}")
