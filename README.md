@@ -1,44 +1,29 @@
 <div align="center">
 
-# 🔬 DimViz
-
-### Trực quan hóa các thuật toán giảm chiều dữ liệu
-
-*Chọn dữ liệu, chọn thuật toán, kéo tham số và xem dữ liệu nhiều chiều được "ép" xuống 2D, 3D ngay trên trình duyệt.*
-
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-7-3F4F75?logo=plotly&logoColor=white)
-![Công thức](https://img.shields.io/badge/ki%E1%BB%83m%20ch%E1%BB%A9ng%20c%C3%B4ng%20th%E1%BB%A9c-29%2F29%20%C4%91%E1%BA%A1t-2e8b57)
-
-**Đồ án cơ sở ngành, Khoa Công nghệ thông tin, Trường Đại học Nha Trang**
+# DimViz - Trực quan hóa các thuật toán giảm chiều dữ liệu
 
 </div>
+---
+Dữ liệu thu thập ngày nay thường có hàng chục đến hàng nghìn đặc trưng. Dữ liệu nhiều chiều tốn tài nguyên lưu trữ và tính toán, làm giảm độ chính xác của mô hình học máy vì hiện tượng lời nguyền số chiều, và không thể quan sát trực tiếp bằng mắt. Giảm chiều dữ liệu giúp giữ lại thông tin cốt lõi, loại bỏ nhiễu và đưa dữ liệu về 2D hoặc 3D để quan sát.
+Mỗi thuật toán giảm chiều dựa trên một nền tảng toán học khác nhau nên khó hình dung bằng công thức thuần túy.
+
+Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nếu chỉ đọc công thức. **DimViz** cho phép bạn học và chạy chín thuật toán trên cùng một bộ dữ liệu, xem biểu đồ tương tác và so sánh bằng các chỉ số định lượng, mà không phải viết dòng code nào.
 
 <p align="center">
   <img src="docs/ui_home.png" alt="Trang chủ DimViz" width="90%">
 </p>
 
----
-
-## 📌 Dự án này là gì?
-
-Giảm chiều dữ liệu là biến dữ liệu có hàng chục, hàng trăm đặc trưng thành dữ liệu có ít đặc trưng hơn mà vẫn giữ phần thông tin quan trọng. Nhờ đó ta **nhìn được** dữ liệu trên mặt phẳng, giảm nhiễu và giúp mô hình học máy chạy nhanh hơn.
-
-Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nếu chỉ đọc công thức. **DimViz** cho phép bạn chạy chín thuật toán trên cùng một bộ dữ liệu, xem biểu đồ tương tác và so sánh bằng các chỉ số định lượng, mà không phải viết dòng code nào.
-
 ## ✨ Tính năng
 
 | | Tính năng | Mô tả |
 |---|---|---|
-| 🧭 | **Khám phá thuật toán** | Thẻ giới thiệu chín thuật toán, tìm kiếm và lọc theo nhóm |
-| 📊 | **Trực quan hóa** | Chọn dữ liệu, số chiều 1D, 2D, 3D, bật tắt Z-score, chỉnh tham số, xem biểu đồ tương tác |
-| 📐 | **Lý thuyết nhanh** | Công thức và ý tưởng của thuật toán hiển thị ngay cạnh kết quả |
+| 🎉 | **Khám phá thuật toán** | Thẻ giới thiệu chín thuật toán, tìm kiếm và lọc theo nhóm |
+| 🎨 | **Trực quan hóa** | Chọn dữ liệu, số chiều 1D, 2D, 3D, bật tắt Z-score, chỉnh tham số, xem biểu đồ tương tác |
+| 📚 | **Lý thuyết nhanh** | Công thức và ý tưởng của thuật toán hiển thị ngay cạnh kết quả |
 | ⚖️ | **So sánh** | Chạy nhiều thuật toán trên cùng dữ liệu, xem bảng chỉ số và thời gian chạy |
 | 📈 | **Chỉ số đánh giá** | Tỷ lệ phương sai, scree plot, trustworthiness, silhouette, thời gian |
-| 📁 | **Dữ liệu** | Dataset mẫu, tải CSV của riêng bạn, tải kết quả embedding về CSV |
-| 🛠️ | **Khu quản trị** | Đăng nhập admin để thêm dataset, ẩn hiện thuật toán, sửa nội dung và trang Hướng dẫn |
+| 💡 | **Dữ liệu** | Dataset mẫu, tải CSV của riêng bạn, tải kết quả embedding về CSV |
+| 🗝 | **Khu quản trị** | Đăng nhập admin để thêm dataset, ẩn hiện thuật toán, sửa nội dung và trang Hướng dẫn |
 
 <table>
 <tr>
@@ -47,7 +32,15 @@ Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nế
 </tr>
 </table>
 
-## 🧮 Chín thuật toán
+## Môi trường thực hiện
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-7-3F4F75?logo=plotly&logoColor=white)
+![Công thức](https://img.shields.io/badge/ki%E1%BB%83m%20ch%E1%BB%A9ng%20c%C3%B4ng%20th%E1%BB%A9c-29%2F29%20%C4%91%E1%BA%A1t-2e8b57)
+
+## Các thuật toán dùng trong web
 
 | Nhóm | Thuật toán | Ý tưởng trong một câu |
 |---|---|---|
@@ -61,7 +54,7 @@ Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nế
 | Phi tuyến | **t-SNE** | Giữ xác suất hai điểm là láng giềng, tách cụm rất rõ |
 | Phi tuyến | **UMAP** | Giống t-SNE nhưng nhanh hơn và giữ cấu trúc toàn cục tốt hơn |
 
-## 🗂️ Dữ liệu có sẵn
+## Dữ liệu có sẵn
 
 | Dataset | Mẫu | Đặc trưng | Dùng để minh họa |
 |---|---|---|---|
@@ -75,7 +68,7 @@ Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nế
 
 Ngoài ra bạn có thể tải **CSV** của riêng mình hoặc nhờ admin thêm dataset dùng chung.
 
-## 🚀 Chạy trên máy của bạn
+## Cài đặt và chạy
 
 **Yêu cầu:** Python 3.13 (3.10 trở lên thường vẫn chạy) và trình duyệt đời mới như Edge hoặc Chrome đã cập nhật.
 
@@ -95,13 +88,11 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Sau đó mở **http://localhost:8501** trong trình duyệt.
-
 > 💡 **Lần chạy đầu tiên** hơi chậm vì các thư viện như scikit-learn và umap-learn cần nạp.
 
-## 🔐 Khu quản trị
+## Khu quản trị
 
-Tạo tệp `.streamlit/secrets.toml` (bạn có thể sao chép từ `secrets.toml.example`):
+Tạo tệp `.streamlit/secrets.toml`:
 
 ```toml
 admin_username = "admin"
@@ -119,19 +110,7 @@ Sau khi đăng nhập, admin có thể:
 
 <p align="center"><img src="docs/adm_dash.png" alt="Dashboard quản trị" width="80%"></p>
 
-> ⚠️ **Không đưa lên GitHub** các thứ sau: `.streamlit/secrets.toml` (chứa mật khẩu) và thư mục `data_store/` (dataset và nội dung do admin sửa). Tệp `.gitignore` đã chặn sẵn, nhưng hãy chạy `git status` kiểm tra trước khi commit.
-
-## 🧪 Kiểm chứng công thức
-
-Công thức trong báo cáo phải đúng là những gì ứng dụng tính. Vì vậy dự án có bản cài đặt tham chiếu viết từ đầu bằng NumPy và SciPy (`core/reference.py`) để đối chiếu với kết quả của thư viện:
-
-```bash
-python tools/verify_formulas.py
-```
-
-Kết quả hiện tại: **29 trên 29 phép kiểm tra đạt**. Ví dụ PCA, LDA, SVD, MDS, Isomap, LLE, Kernel PCA khớp với độ lệch Procrustes nhỏ hơn 1e-10, còn t-SNE và UMAP khớp ở các đại lượng trung gian như hàm KL và đồ thị mờ.
-
-## 📊 Một vài kết quả thực nghiệm
+## Một vài kết quả thực nghiệm
 
 <p align="center"><img src="docs/wine9.png" alt="Chín thuật toán trên Wine" width="75%"><br><sub>Chín thuật toán trên bộ Wine đã chuẩn hóa Z-score</sub></p>
 
@@ -140,7 +119,7 @@ Kết quả hiện tại: **29 trên 29 phép kiểm tra đạt**. Ví dụ PCA,
 - **Chọn $K$ cho Isomap:** trên Swiss Roll, trustworthiness giảm từ 0,998 khi $K=5$ xuống 0,877 khi $K=50$ vì xuất hiện đường nối tắt giữa các lớp cuộn.
 - **t-SNE và UMAP** có trustworthiness cao nhất trên Wine (0,963 và 0,953), nhưng chậm hơn PCA hàng trăm lần.
 
-## 🧱 Cấu trúc thư mục
+## Cấu trúc thư mục
 
 ```text
 INT6203/
@@ -167,11 +146,10 @@ INT6203/
 │   └── reference.py        #   Cài đặt tham chiếu để kiểm chứng công thức
 ├── tools/verify_formulas.py  # Chạy 29 phép kiểm chứng
 ├── .streamlit/             # config.toml và secrets.toml.example
-├── docs/                   # Ảnh dùng trong README
-└── baocao/                 # Báo cáo đồ án dạng Word
+└── page/                   # Ảnh dùng trong README
 ```
 
-## 🩺 Gặp lỗi thường gặp?
+## Các lỗi thường gặp
 
 | Hiện tượng | Cách xử lý |
 |---|---|
@@ -183,7 +161,7 @@ INT6203/
 | LDA báo lỗi | LDA cần cột nhãn phân loại, số chiều đầu ra tối đa là số lớp trừ 1 |
 | MDS, t-SNE, UMAP chạy chậm | Dữ liệu lớn sẽ được lấy mẫu tự động. Có thể giảm số mẫu hoặc số đặc trưng |
 
-## 📚 Tài liệu tham khảo chính
+## Tài liệu tham khảo
 
 - Jolliffe, *Principal Component Analysis*, Springer, 2002.
 - van der Maaten và Hinton, *Visualizing data using t-SNE*, JMLR, 2008.
@@ -192,7 +170,7 @@ INT6203/
 - Roweis và Saul, *Nonlinear dimensionality reduction by locally linear embedding*, Science, 2000.
 - Pedregosa et al., *Scikit-learn: Machine learning in Python*, JMLR, 2011.
 
-## 📍 Thông tin
+## Thông tin
 
 - **Sinh viên thực hiện:** Sầm Thị Mai Sương, MSSV 66133236
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Hải Triều
