@@ -3,7 +3,7 @@
 # DimViz - Trực quan hóa các thuật toán giảm chiều dữ liệu
 
 </div>
----
+
 Dữ liệu thu thập ngày nay thường có hàng chục đến hàng nghìn đặc trưng. Dữ liệu nhiều chiều tốn tài nguyên lưu trữ và tính toán, làm giảm độ chính xác của mô hình học máy vì hiện tượng lời nguyền số chiều, và không thể quan sát trực tiếp bằng mắt. Giảm chiều dữ liệu giúp giữ lại thông tin cốt lõi, loại bỏ nhiễu và đưa dữ liệu về 2D hoặc 3D để quan sát.
 Mỗi thuật toán giảm chiều dựa trên một nền tảng toán học khác nhau nên khó hình dung bằng công thức thuần túy.
 
@@ -27,8 +27,8 @@ Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nế
 
 <table>
 <tr>
-<td width="50%"><img src="docs/ui_algo_result.png" alt="Kết quả PCA"><br><sub>Kết quả PCA trên Iris</sub></td>
-<td width="50%"><img src="docs/ui_compare.png" alt="So sánh thuật toán"><br><sub>So sánh nhiều thuật toán</sub></td>
+<td width="50%"><img src="docs/ui_algo_result.png" alt="Trực quan hóa"><br><sub>Trang Trực quan hóa</sub></td>
+<td width="50%"><img src="docs/ui_compare.png" alt="So sánh thuật toán"><br><sub>Trang so sánh thuật toán</sub></td>
 </tr>
 </table>
 
