@@ -27,10 +27,12 @@ Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nế
 
 <table>
 <tr>
-<td width="50%"><img src="docs/ui_algo_result.png" alt="Trực quan hóa"><br><sub>Trang Trực quan hóa</sub></td>
+<td width="50%"><img src="docs/ui_algo_result.png" alt="Trực quan hóa"><br><sub>Trang trực quan hóa</sub></td>
 <td width="50%"><img src="docs/ui_compare.png" alt="So sánh thuật toán"><br><sub>Trang so sánh thuật toán</sub></td>
 </tr>
 </table>
+
+
 
 ## Môi trường thực hiện
 
@@ -38,7 +40,6 @@ Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nế
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-7-3F4F75?logo=plotly&logoColor=white)
-![Công thức](https://img.shields.io/badge/ki%E1%BB%83m%20ch%E1%BB%A9ng%20c%C3%B4ng%20th%E1%BB%A9c-29%2F29%20%C4%91%E1%BA%A1t-2e8b57)
 
 ## Các thuật toán dùng trong web
 
@@ -73,20 +74,15 @@ Ngoài ra bạn có thể tải **CSV** của riêng mình hoặc nhờ admin th
 **Yêu cầu:** Python 3.13 (3.10 trở lên thường vẫn chạy) và trình duyệt đời mới như Edge hoặc Chrome đã cập nhật.
 
 ```bash
-# 1. Vào thư mục dự án
+git clone https://github.com/Mai-Suong/INT6203.git
 cd INT6203
-
-# 2. Tạo và bật môi trường ảo
 python -m venv venv
-venv\Scripts\Activate.ps1        # Windows PowerShell
-# source venv/bin/activate       # macOS / Linux
-
-# 3. Cài thư viện
+venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# 4. Chạy ứng dụng
 streamlit run app.py
 ```
+
+Trên macOS hoặc Linux, thay lệnh kích hoạt bằng `source venv/bin/activate`. Sau đó mở trình duyệt tại `http://localhost:8501`.
 
 > 💡 **Lần chạy đầu tiên** hơi chậm vì các thư viện như scikit-learn và umap-learn cần nạp.
 
@@ -98,8 +94,6 @@ Tạo tệp `.streamlit/secrets.toml`:
 admin_username = "admin"
 admin_password = "mat-khau-cua-ban"
 ```
-
-Hoặc dùng biến môi trường `DIMVIZ_ADMIN_USER` và `DIMVIZ_ADMIN_PASSWORD`.
 
 Sau khi đăng nhập, admin có thể:
 
@@ -125,6 +119,8 @@ Sau khi đăng nhập, admin có thể:
 INT6203/
 ├── app.py                  # Điểm vào: điều hướng, thanh tiêu đề, chân trang
 ├── requirements.txt        # Danh sách thư viện
+├── README.md
+├── .gitignore
 ├── page/                   # Mỗi tệp là một trang của ứng dụng
 │   ├── home.py             #   Trang chủ
 │   ├── data_page.py        #   Dữ liệu
@@ -137,6 +133,7 @@ INT6203/
 │   ├── algorithms.py       #   Chạy thuật toán và tính chỉ số
 │   ├── catalog.py          #   Danh mục chín thuật toán, công thức, tham số
 │   ├── data.py             #   Nạp dataset mẫu, CSV, dataset của admin
+│   ├── datasource.py       #   Bộ chọn nguồn dữ liệu dùng chung
 │   ├── content.py          #   Nội dung do admin chỉnh sửa
 │   ├── store.py            #   Lưu dataset của admin vào data_store/
 │   ├── plotting.py         #   Biểu đồ Plotly
@@ -146,7 +143,7 @@ INT6203/
 │   └── reference.py        #   Cài đặt tham chiếu để kiểm chứng công thức
 ├── tools/verify_formulas.py  # Chạy 29 phép kiểm chứng
 ├── .streamlit/             # config.toml và secrets.toml.example
-└── page/                   # Ảnh dùng trong README
+└── docs/                   # Ảnh dùng trong README
 ```
 
 ## Các lỗi thường gặp
@@ -172,7 +169,5 @@ INT6203/
 
 ## Thông tin
 
-- **Sinh viên thực hiện:** Sầm Thị Mai Sương, MSSV 66133236
-- **Giảng viên hướng dẫn:** ThS. Nguyễn Hải Triều
-- **Trường:** Đại học Nha Trang, Khoa Công nghệ thông tin
+- **Sinh viên thực hiện:** Sầm Thị Mai Sương
 - **Học phần:** Đồ án cơ sở ngành, 2026
