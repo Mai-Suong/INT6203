@@ -9,6 +9,10 @@ Mỗi thuật toán giảm chiều dựa trên một nền tảng toán học kh
 
 Mỗi thuật toán giữ một thứ khác nhau nên rất khó hình dung nếu chỉ đọc công thức. **DimViz** cho phép bạn học và chạy chín thuật toán trên cùng một bộ dữ liệu, xem biểu đồ tương tác và so sánh bằng các chỉ số định lượng, mà không phải viết dòng code nào.
 
+**Trang web chạy trực tuyến:** https://dimviz-maisuong.streamlit.app
+
+[![Mở web DimViz](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://dimviz-maisuong.streamlit.app)
+
 <p align="center">
   <img src="docs/ui_home.png" alt="Trang chủ DimViz" width="90%">
 </p>
