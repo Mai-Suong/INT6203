@@ -170,6 +170,84 @@ div:has(> .st-key-admin_content){flex:1 0 auto;}
 .adm-off{background:#fee2e2; color:#991b1b;}
 .adm-edited{background:#fef3c7; color:#b45309;}
 @media (max-width:900px){ .st-key-admin_shell{padding:1rem 1rem 2rem;} .st-key-admin_topbar{padding:.55rem 1rem;} }
+
+/* ---------- Lưới thẻ (máy tính: nhiều cột; điện thoại: xem khối @media bên dưới) ---------- */
+.st-key-home_flow{display:grid !important; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap:.7rem; align-items:center;}
+.st-key-home_feats{display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem;}
+.st-key-algo_grid{display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; align-items:stretch;}
+.st-key-algo_grid [class*="_cell_"]{height:100%;}
+/* Thẻ cao đều nhau trong cùng một hàng (nút nằm thẳng hàng) */
+.st-key-algo_grid [class*="_cell_"] > [data-testid="stElementContainer"]:has(.algo-card),
+.st-key-algo_grid [class*="_cell_"] > [data-testid="stElementContainer"]:has(.algo-card) [data-testid="stMarkdown"],
+.st-key-algo_grid [class*="_cell_"] > [data-testid="stElementContainer"]:has(.algo-card) [data-testid="stMarkdownContainer"],
+.st-key-home_flow > [data-testid="stElementContainer"]:has(.flow-card),
+.st-key-home_flow > [data-testid="stElementContainer"]:has(.flow-card) [data-testid="stMarkdown"],
+.st-key-home_flow > [data-testid="stElementContainer"]:has(.flow-card) [data-testid="stMarkdownContainer"]{display:flex; flex-direction:column; flex:1 1 auto; width:100%;}
+.st-key-algo_grid .algo-card, .st-key-home_flow .flow-card{flex:1 1 auto;}
+.st-key-home_flow{align-items:stretch !important;}
+.st-key-home_flow > [data-testid="stElementContainer"]:has(.flow-arrow){align-self:center;}
+.st-key-home_feats{align-items:stretch;}
+.st-key-home_feats > *, .st-key-home_feats [class*="st-key-feat_"]{height:100%; box-sizing:border-box;}
+.flow-card{border:1px solid var(--navy); border-radius:16px; padding:18px; min-height:150px; box-sizing:border-box; text-align:center;}
+.flow-card .fi{font-size:28px;}
+.flow-card b{color:#001C44;}
+.flow-card p{color:#0C5776; margin-top:6px;}
+.flow-arrow{text-align:center; color:#2563eb; font-size:28px;}
+[class*="st-key-feat_"] a p{white-space:normal !important; line-height:1.25;}
+/* Menu ba gạch chỉ hiện trên điện thoại */
+.st-key-nav_menu, .st-key-admin_menu_m{display:none;}
+.st-key-nav_menu [data-testid="stPopover"] button, .st-key-admin_menu_m [data-testid="stPopover"] button{
+  background:transparent !important; border:1px solid rgba(255,255,255,.55) !important; color:#fff !important; padding:.3rem .6rem !important; min-height:0 !important;}
+.st-key-nav_menu [data-testid="stPopover"] button p, .st-key-nav_menu [data-testid="stPopover"] button span{color:#fff !important; font-size:.85rem;}
+.st-key-admin_menu_m [data-testid="stPopover"] button{background:#fff !important; border:1px solid var(--navy) !important;}
+.st-key-admin_menu_m [data-testid="stPopover"] button p, .st-key-admin_menu_m [data-testid="stPopover"] button span{color:var(--navy) !important;}
+
+/* ---------- Điện thoại (màn hẹp) ---------- */
+@media (max-width:640px){
+  .stApp h1{font-size:1.65rem !important; line-height:1.2 !important;}
+  .stApp h2{font-size:1.4rem !important;}
+  .stApp h3{font-size:1.2rem !important; line-height:1.3 !important;}
+  .hero{padding:1.2rem 1.1rem;}
+  .hero h1{font-size:1.65rem; margin-bottom:.5rem;}
+  .hero p{font-size:.95rem; line-height:1.5;}
+  /* Menu: ẩn hàng menu ngang, dùng nút ba gạch */
+  .st-key-navbar{display:none !important;}
+  .st-key-nav_menu{display:block;}
+  .st-key-topbar_left{gap:.6rem !important;}
+  .st-key-brand_link a p{font-size:1.25rem;}
+  .st-key-site_footer{font-size:.8rem;}
+  div[data-testid="stMetric"]{padding:8px 10px;}
+  /* Quản trị: ẩn thanh bên, dùng nút ba gạch */
+  .st-key-admin_menu_m{display:block; margin-bottom:.6rem;}
+  .st-key-admin_shell [data-testid="stColumn"]:has(.st-key-admin_sidebar){display:none !important;}
+  /* "Từ dữ liệu nhiều chiều...": một hàng ngang, thu nhỏ thẻ */
+  .st-key-home_flow{gap:.25rem;}
+  .flow-card{padding:8px 4px; min-height:118px; display:flex; flex-direction:column; justify-content:center;}
+  .flow-card .fi{font-size:20px;}
+  .flow-card b{font-size:11px; line-height:1.25; display:block;}
+  .flow-card p{font-size:10.5px; margin-top:3px;}
+  .flow-arrow{font-size:18px;}
+  /* "Các chức năng chính": 2 hàng, mỗi hàng 2 thẻ */
+  .st-key-home_feats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem;}
+  [class*="st-key-feat_"]{min-height:0; padding:12px;}
+  [class*="st-key-feat_"] a p{font-size:14px !important; white-space:normal !important; line-height:1.25 !important;}
+  [class*="st-key-feat_"] a{overflow:visible !important;}
+  [class*="st-key-feat_"] [data-testid="stMarkdownContainer"] p{font-size:12.5px; line-height:1.4;}
+  /* "9 thuật toán": mỗi hàng 2 thẻ */
+  .st-key-algo_grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem;}
+  .algo-card{min-height:0; padding:12px;}
+  .algo-code{font-size:20px;}
+  .algo-full{font-size:12.5px; min-height:0; line-height:1.3;}
+  .algo-desc{font-size:12px; line-height:1.4; margin-top:4px; margin-bottom:6px;}
+  .tag{font-size:10px; padding:2px 8px;}
+  .st-key-algo_grid [data-testid="stBaseButton-secondary"], .st-key-algo_grid [data-testid="stBaseButton-primary"]{padding:.35rem .3rem; min-height:0;}
+  .st-key-algo_grid [data-testid="stBaseButton-secondary"] p, .st-key-algo_grid [data-testid="stBaseButton-primary"] p{font-size:.72rem; line-height:1.25;}
+}
+/* Màn hình cảm ứng: chạm kéo trên biểu đồ 2D không phóng to nhầm, để cuộn trang được */
+@media (hover:none) and (pointer:coarse){
+  .js-plotly-plot .draglayer .nsewdrag{pointer-events:none !important;}
+  .js-plotly-plot .modebar{display:none !important;}
+}
 """
 
 
@@ -193,8 +271,14 @@ def render_header(home_page, nav_pages, login_page, logged_in=False, current_pag
     Hàng 2 (nền trắng): menu chính."""
     with st.container(key="topbar"):
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center", key="topbar_row"):
-            with st.container(key="brand_link", width="content"):
-                st.page_link(home_page, label="DimViz")
+            with st.container(horizontal=True, vertical_alignment="center", key="topbar_left", width="content"):
+                # Nút ba gạch: chỉ hiện trên điện thoại, chứa các mục của menu chính
+                with st.container(key="nav_menu", width="content"):
+                    with st.popover("Menu", icon=":material/menu:"):
+                        for label, page in nav_pages.items():
+                            st.page_link(page, label=label)
+                with st.container(key="brand_link", width="content"):
+                    st.page_link(home_page, label="DimViz")
             if logged_in:
                 with st.container(horizontal=True, vertical_alignment="center", key="topbar_admin", width="content"):
                     with st.container(key="login_link", width="content"):

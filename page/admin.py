@@ -55,6 +55,13 @@ def _dashboard_shell():
     if current not in sections:
         current = "dashboard"
     with st.container(key="admin_shell"):
+        # Điện thoại: thanh bên được thay bằng nút ba gạch (trên máy tính nút này bị ẩn bằng CSS)
+        with st.container(key="admin_menu_m"):
+            with st.popover(sections[current][0], icon=":material/menu:"):
+                for _, items in admin_views.SECTIONS:
+                    for sid, label, icon, _ in items:
+                        st.button(label, icon=f":material/{icon}:", width="stretch", on_click=_set_section, args=(sid,),
+                                  key=f"adm_m_{'active' if sid == current else 'item'}_{sid}")
         side, main = st.columns([1, 4.6])
         with side.container(key="admin_sidebar"):
             for _, items in admin_views.SECTIONS:

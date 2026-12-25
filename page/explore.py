@@ -19,13 +19,14 @@ def render():
     if not filtered:
         st.info("Không tìm thấy thuật toán phù hợp.")
         return
-    cols = st.columns(3)
-    for i, (key, info) in enumerate(filtered):
-        with cols[i % 3]:
-            st.markdown(algo_card_html(key, info), unsafe_allow_html=True)
-            if st.button(f"Mở trực quan hóa {info['label']} →", key=f"open_{key}", type="primary", width="stretch"):
-                st.session_state.selected_algorithm = key
-                st.switch_page("page/algorithm.py")
+    # Lưới 3 cột trên máy tính, 2 cột trên điện thoại (lớp st-key-algo_grid trong core/ui.py)
+    with st.container(key="algo_grid"):
+        for key, info in filtered:
+            with st.container(key=f"explore_cell_{key}"):
+                st.markdown(algo_card_html(key, info), unsafe_allow_html=True)
+                if st.button(f"Mở trực quan hóa {info['label']} →", key=f"open_{key}", type="primary", width="stretch"):
+                    st.session_state.selected_algorithm = key
+                    st.switch_page("page/algorithm.py")
 
 
 render()

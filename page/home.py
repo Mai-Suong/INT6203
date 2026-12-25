@@ -8,9 +8,8 @@ from core.plotting import plot_embedding
 
 
 def _flow_card(icon, title, sub, bg):
-    return (f"<div class='algo-card' style='text-align:center;background:{bg};min-height:150px'>"
-            f"<div style='font-size:28px'>{icon}</div><b style='color:#001C44'>{title}</b>"
-            f"<p style='color:#0C5776;margin-top:6px'>{sub}</p></div>")
+    return (f"<div class='flow-card' style='background:{bg}'><div class='fi'>{icon}</div>"
+            f"<b>{title}</b><p>{sub}</p></div>")
 
 
 def render():
@@ -39,35 +38,36 @@ def render():
         st.plotly_chart(fig, width="stretch", theme=None)
 
     st.markdown("### Từ dữ liệu nhiều chiều đến không gian dễ quan sát")
-    flow = st.columns([1, .25, 1, .25, 1], vertical_alignment="center")
-    arrow = "<div style='text-align:center;color:#2563eb;font-size:28px'>→</div>"
-    flow[0].markdown(_flow_card("▦", "High-dimensional data", "Nhiều đặc trưng", "#BCFEFE"), unsafe_allow_html=True)
-    flow[1].markdown(arrow, unsafe_allow_html=True)
-    flow[2].markdown(_flow_card("✦", "Dimensionality reduction", "Biến đổi dữ liệu", "#F8DAD0"), unsafe_allow_html=True)
-    flow[3].markdown(arrow, unsafe_allow_html=True)
-    flow[4].markdown(_flow_card("◉", "1D / 2D / 3D space", "Trực quan hóa", "#BCFEFE"), unsafe_allow_html=True)
+    arrow = "<div class='flow-arrow'>→</div>"
+    with st.container(key="home_flow"):
+        st.markdown(_flow_card("▦", "High-dimensional data", "Nhiều đặc trưng", "#BCFEFE"), unsafe_allow_html=True)
+        st.markdown(arrow, unsafe_allow_html=True)
+        st.markdown(_flow_card("✦", "Dimensionality reduction", "Biến đổi dữ liệu", "#F8DAD0"), unsafe_allow_html=True)
+        st.markdown(arrow, unsafe_allow_html=True)
+        st.markdown(_flow_card("◉", "1D / 2D / 3D space", "Trực quan hóa", "#BCFEFE"), unsafe_allow_html=True)
 
     st.markdown("### Các chức năng chính")
-    cols = st.columns(4)
     items = [("🗃️", "Quản lý dữ liệu", "Chọn dataset mẫu hoặc tải tệp CSV.", "page/data_page.py"),
              ("🧩", "Khám phá thuật toán", f"Tìm hiểu nhanh {n_algo} phương pháp giảm chiều.", "page/explore.py"),
              ("📊", "Trực quan hóa", "Chạy thuật toán, chỉnh tham số, xem biểu đồ 1D/2D/3D.", "page/algorithm.py"),
              ("⚖️", "So sánh", "Đối chiếu nhiều thuật toán, có chỉ số chất lượng.", "page/comparison.py")]
-    for i, (col, (ico, title, desc, target)) in enumerate(zip(cols, items)):
-        with col:
-            # Cả thẻ bấm được: st.page_link chuyển trang giống thanh menu (CSS ở core/ui.py, lớp st-key-feat_*)
+    # Lưới 4 cột trên máy tính, 2 cột (2 hàng) trên điện thoại: CSS ở core/ui.py (lớp st-key-home_feats)
+    with st.container(key="home_feats"):
+        for i, (ico, title, desc, target) in enumerate(items):
+            # Cả thẻ bấm được: st.page_link chuyển trang giống thanh menu (CSS lớp st-key-feat_*)
             with st.container(key=f"feat_{i}"):
                 st.page_link(target, label=title, icon=ico)
                 st.markdown(desc)
 
     st.markdown(f"### {n_algo} thuật toán được hỗ trợ")
-    cols = st.columns(3)
-    for i, (key, info) in enumerate(algos.items()):
-        with cols[i % 3]:
-            st.markdown(algo_card_html(key, info), unsafe_allow_html=True)
-            if st.button(f"Trực quan hóa {info['label']} →", key=f"home_{key}", width="stretch"):
-                st.session_state.selected_algorithm = key
-                st.switch_page("page/algorithm.py")
+    # Lưới 3 cột trên máy tính, 2 cột trên điện thoại (lớp st-key-algo_grid)
+    with st.container(key="algo_grid"):
+        for key, info in algos.items():
+            with st.container(key=f"home_cell_{key}"):
+                st.markdown(algo_card_html(key, info), unsafe_allow_html=True)
+                if st.button(f"Trực quan hóa {info['label']} →", key=f"home_{key}", width="stretch"):
+                    st.session_state.selected_algorithm = key
+                    st.switch_page("page/algorithm.py")
 
 
 render()
